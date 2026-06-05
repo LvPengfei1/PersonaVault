@@ -1,0 +1,61 @@
+# PersonaVault publish rules
+#
+# Default: ignore everything in this working directory. This repo may sit next
+# to private exported chats or local working files, so only the public framework
+# files are explicitly allowed below.
+
+*
+
+# Keep repository rules and public docs.
+!.gitignore
+!README.md
+!GIT_UPLOAD_CHECKLIST.md
+
+# Public architecture standard.
+!架构标准/
+!架构标准/**
+
+# Public tool notes. Do not commit third-party tool copies or extracted data.
+!tools/
+!tools/README.md
+
+# Keep empty vault skeleton only.
+!成品库/
+!成品库/**/
+!成品库/**/.gitkeep
+
+# Keep source-data placeholder only.
+!来源资料/
+!来源资料/README.md
+!来源资料/.gitkeep
+
+# Always exclude private or generated content.
+*.json
+*.sqlite
+*.db
+*.log
+*.zip
+*.7z
+*.rar
+*.csv
+*.xlsx
+*.docx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Do not publish actual vault content or Obsidian local state.
+成品库/**/*.md
+成品库/.obsidian/
+成品库/.trash/
+
+# Do not publish actual source material.
+来源资料/90_资料维护/
+来源资料/source_cards/
+来源资料/**/*.md
+!来源资料/README.md
+
+# Do not publish local third-party checkouts.
+CipherTalk/
