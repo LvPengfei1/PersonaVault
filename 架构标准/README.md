@@ -12,8 +12,9 @@ It is not the final Obsidian vault and not the source-material layer.
 
 1. Read `架构骨架.md` to understand the target vault architecture.
 2. Read `信息录入与归类规则.md` to decide how new materials should be classified.
-3. Read `AGENTS.md` to follow the agent responsibilities and boundaries.
-4. Use `录入任务模板.md` before large intake tasks.
+3. Read `AGENTS.md` to follow the generic agent responsibilities and boundaries.
+4. Read `Claude.md` when the maintainer is Claude or a Claude-compatible agent.
+5. Use `录入任务模板.md` before large intake tasks.
 
 ## Principle
 

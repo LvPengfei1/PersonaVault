@@ -1,5 +1,7 @@
 # PersonaVault
 
+[中文说明](README.zh-CN.md)
+
 PersonaVault is a framework for building a personal virtual persona knowledge base.
 
 It is not a chat archive, a file index, or an automated self-description generator. Its purpose is to turn scattered personal materials into a structured, evidence-aware, reusable knowledge base that can be read by humans and used by LLM agents.
@@ -53,6 +55,7 @@ Do not open the whole repository as an Obsidian vault. `来源资料` and `架�
 ```text
 PersonaVault
   README.md
+  README.zh-CN.md
   GIT_UPLOAD_CHECKLIST.md
   成品库
   来源资料
@@ -166,6 +169,7 @@ Detailed rules:
 
 ```text
 架构标准/AGENTS.md
+架构标准/Claude.md
 ```
 
 ## Usage

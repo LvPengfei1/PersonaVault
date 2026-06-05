@@ -9,6 +9,7 @@
 # Keep repository rules and public docs.
 !.gitignore
 !README.md
+!README.zh-CN.md
 !GIT_UPLOAD_CHECKLIST.md
 
 # Public architecture standard.
