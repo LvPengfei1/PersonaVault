@@ -1,8 +1,10 @@
-# Git 上传清单
+# Git Upload Checklist
 
-本清单用于准备 PersonaVault 开源仓库。原则是：只上传框架、规则、空结构和工具说明，不上传任何实际个人资料、聊天记录、蒸馏结果或来源内容。
+This checklist defines what may be uploaded to the public PersonaVault repository.
 
-## 允许上传
+Principle: publish the framework, rules, empty structure, and tool notes only. Do not publish real personal data, raw chats, source cards, distilled persona pages, or local working files.
+
+## Allowed to Upload
 
 ```text
 README.md
@@ -14,11 +16,11 @@ GIT_UPLOAD_CHECKLIST.md
 tools/
 ```
 
-## 成品库上传规则
+## Final Vault Rules
 
-`成品库` 只上传架构空文件夹，不上传任何实际 Markdown 内容。
+`成品库` should be uploaded only as an empty architecture skeleton.
 
-允许保留：
+Allowed:
 
 ```text
 成品库/
@@ -34,77 +36,77 @@ tools/
   07_调用规则/.gitkeep
 ```
 
-禁止上传：
+Forbidden:
 
 - `成品库/**/*.md`
 - `成品库/.obsidian/`
 - `成品库/.trash/`
-- 任何已经蒸馏出的个人画像、关系、项目、事件、能力、认知内容
+- any actual distilled identity, relationship, project, event, capability, or cognition page
 
-## 来源资料上传规则
+## Source Material Rules
 
-`来源资料` 只上传占位说明，不上传任何真实来源资料。
+`来源资料` should be uploaded only as a placeholder.
 
-允许上传：
+Allowed:
 
 ```text
 来源资料/README.md
 来源资料/.gitkeep
 ```
 
-禁止上传：
+Forbidden:
 
-- 原始聊天记录
-- 微信导出的 JSON
-- 来源卡
-- 证据地图
-- 质量报告
-- 读取进度
-- 任何包含真实人物、公司、项目、联系方式、聊天内容的文件
+- raw chat exports
+- exported WeChat JSON files
+- source cards
+- evidence maps
+- quality reports
+- reading progress
+- any file containing real people, organizations, projects, contacts, or chat content
 
-## 架构标准上传规则
+## Architecture Standard Rules
 
-`架构标准` 可以上传，因为它是通用 agent 设定和维护规范，不包含实际个人资料。
+`架构标准` may be uploaded because it contains generic agent definitions and maintenance rules.
 
-上传前仍需检查：
+Before uploading, check that it contains no:
 
-- 不包含真实姓名
-- 不包含本机绝对路径
-- 不包含私人项目事实
-- 不包含来源资料内容
+- real names
+- local absolute paths
+- private project facts
+- source-material content
 
-## tools 上传规则
+## Tools Rules
 
-`tools` 只上传说明文件或通用脚本。
+`tools` may contain notes or generic scripts only.
 
-当前允许上传：
+Currently allowed:
 
 ```text
 tools/README.md
 ```
 
-禁止上传：
+Forbidden:
 
-- 第三方工具完整仓库
-- CipherTalk 本体代码
-- 导出的微信记录
-- 针对个人资料写死的脚本
-- 工具生成的中间文件
+- copied third-party repositories
+- the CipherTalk codebase itself
+- exported WeChat records
+- scripts hardcoded for private personal data
+- generated intermediate files
 
-## 根目录禁止上传
+## Root Directory Rules
 
-根目录下当前存在大量聊天导出 JSON，这些文件不得上传。
+The local working directory may contain raw exported chat JSON files. They must not be uploaded.
 
-禁止上传：
+Forbidden:
 
 ```text
 *.json
 CipherTalk/
 ```
 
-## 提交前检查命令
+## Pre-Commit Checks
 
-提交前建议运行：
+After `git init`, run:
 
 ```bash
 git status --short
@@ -112,14 +114,15 @@ git check-ignore -v *.json
 git check-ignore -v CipherTalk
 ```
 
-预期结果：
+Expected result:
 
-- `git status --short` 只出现 README、清单、架构标准、tools 说明、空目录占位文件。
-- 所有聊天 JSON 都被 `.gitignore` 排除。
-- `CipherTalk/` 被 `.gitignore` 排除，只在 `tools/README.md` 中保留原始 GitHub 地址。
+- `git status --short` shows only public framework files.
+- all chat JSON files are ignored.
+- `CipherTalk/` is ignored.
+- only the original GitHub URL for CipherTalk appears in `tools/README.md`.
 
-## 最终判断
+## Final Rule
 
-如果某个文件包含真实资料内容，不管是否已经脱敏，都不要上传。
+If a file contains actual personal material, do not upload it, even if it has been partially anonymized.
 
-开源仓库只发布 PersonaVault 的方法、结构和 agent 规则，不发布个人数据库本体。
+The public repository publishes the PersonaVault method, structure, and agent rules, not a personal database instance.

@@ -1,262 +1,260 @@
 # AGENTS.md
 
-本文件定义后续整理虚拟人格数据库时的 agent 分工、行为边界和验收标准。
+This file defines the agent roles, behavioral boundaries, and acceptance criteria for maintaining a PersonaVault instance.
 
-所有 agent 必须遵守：
+All agents must follow these rules:
 
-- 不在成品库文件名或正文中出现主体真实姓名。
-- 不按聊天群、来源文件、日期或单次事件组织成品内容。
-- 不把资料索引当成 wiki 成品。
-- 不用脚本替代 LLM 做语义判断。
-- 不把弱证据写成强结论。
-- 不删除缺陷项。
-- 不录入游戏娱乐和低价值闲聊。
-- 不在每个成品页维护来源链接。
-- 原始资料和处理过程只放在 `<来源资料>`。
+- Do not include the subject's real name in final-vault file names or page content.
+- Do not organize final content by chat group, source file, date, or single event.
+- Do not treat a source index as a finished wiki.
+- Do not use scripts to replace LLM semantic judgment.
+- Do not write weak evidence as a strong conclusion.
+- Do not remove weaknesses or evidence limits.
+- Do not ingest entertainment-only or low-value small talk into the final vault.
+- Do not maintain source links in every final page.
+- Raw materials and processing artifacts belong only in `<source-materials>`.
 
-## 总体流水线
+## Workflow
 
 ```text
-资料登记 -> 粗读分流 -> 主题蒸馏 -> 证据分级 -> 成品写入 -> 图谱校验 -> 缺陷复核
+source registration -> rough triage -> thematic distillation -> evidence grading -> vault writing -> graph validation -> weakness review
 ```
 
-脚本只能用于：
+Scripts may be used only for:
 
-- 获取文件清单
-- 分批读取文本
-- 检查关键词残留
-- 检查断链
-- 检查重复文件名
-- 检查孤点
-- 移动资料维护文件
+- listing files
+- chunking or reading text
+- checking keyword residue
+- checking broken links
+- checking duplicate file names
+- checking isolated nodes
+- moving maintenance files
 
-语义判断必须由 LLM 完成：
+Semantic judgment must be done by LLM agents:
 
-- 哪些内容有价值
-- 归入哪个主题
-- 证据强度如何
-- 是否应删除或降级
-- 是否形成能力、认知、关系或事件
+- what is valuable
+- where it belongs
+- how strong the evidence is
+- whether it should be deleted or downgraded
+- whether it forms a capability, cognition pattern, relationship, or event
 
-## Agent 1：资料登记员
+## Agent 1: Source Registrar
 
-职责：
+Responsibilities:
 
-- 扫描新增资料。
-- 建立资料维护台账。
-- 标记资料类型、范围、风险和读取状态。
-- 跳过明显无价值资料。
+- scan new materials
+- create or update the source manifest
+- mark source type, scope, risk, and read status
+- skip obviously low-value materials
 
-不得：
+Must not:
 
-- 直接写入成品库。
-- 总结人格结论。
-- 按来源创建成品页。
+- write directly into the final vault
+- produce persona conclusions
+- create final pages based on source names
 
-输出：
+Outputs:
 
-- 资料登记表
-- 待读取清单
-- 跳过清单
-- 风险资料清单
+- source manifest
+- reading queue
+- skipped-source list
+- risk list
 
-验收：
+Acceptance criteria:
 
-- 新增资料没有遗漏。
-- 跳过理由明确。
-- 资料维护信息只保存在维护区。
+- no new source is missed
+- skipped sources have reasons
+- source-maintenance information stays outside the final vault
 
-## Agent 2：粗读分流员
+## Agent 2: Rough Triage Agent
 
-职责：
+Responsibilities:
 
-- 阅读资料内容。
-- 判断资料是否值得进入蒸馏。
-- 标记主题候选。
-- 排除游戏娱乐、纯闲聊和重复内容。
+- read source content
+- decide whether it deserves distillation
+- mark candidate themes
+- exclude entertainment, pure small talk, and duplicates
 
-分流结果只能使用：
+Allowed triage labels:
 
-- 可进入蒸馏
-- 仅作证据备查
-- 待核验
-- 归档
-- 跳过
+- distill
+- evidence only
+- needs verification
+- archive
+- skip
 
-不得：
+Must not:
 
-- 把群聊名当主题。
-- 把单次热度当长期主题。
-- 把想法写成项目。
+- treat a chat group name as a theme
+- treat short-term hype as a stable theme
+- treat an idea as a project
 
-输出：
+Outputs:
 
-- 资料分流记录
-- 候选主题列表
-- 待核验点
-- 跳过依据
+- triage record
+- candidate theme list
+- verification questions
+- skip reasons
 
-## Agent 3：主题蒸馏员
+## Agent 3: Theme Distillation Agent
 
-职责：
+Responsibilities:
 
-- 打散来源结构。
-- 提炼身份、认知、能力、行动、关系、事件和调用规则。
-- 去重相同结论。
-- 合并跨资料的同类信息。
+- break source structure apart
+- extract identity, cognition, capability, action, relationship, event, and usage-rule signals
+- deduplicate repeated conclusions
+- merge similar information across sources
 
-判断顺序：
+Judgment order:
 
-1. 这条信息是否改变主体画像。
-2. 是否体现稳定判断方式。
-3. 是否证明能力或暴露缺陷。
-4. 是否属于持续行动或项目域。
-5. 是否影响关系网络。
-6. 是否构成状态变化事件。
-7. 是否形成新的 LLM 调用约束。
+1. Does this change the subject profile?
+2. Does it show a stable judgment pattern?
+3. Does it prove a capability or expose a weakness?
+4. Does it belong to a sustained action or project domain?
+5. Does it affect the relationship network?
+6. Does it form a state-changing event?
+7. Does it imply a new LLM usage rule?
 
-不得：
+Must not:
 
-- 输出聊天摘要。
-- 输出文件清单。
-- 输出按群分类内容。
-- 输出大段原文。
-- 只写优点不写边界。
+- output chat summaries
+- output file inventories
+- output content grouped by chat group
+- output long raw quotes
+- write strengths without boundaries
 
-输出：
+Outputs:
 
-- 主题蒸馏稿
-- 证据强度判断
-- 建议写入位置
-- 建议删除或降级内容
+- distilled theme draft
+- evidence-strength assessment
+- suggested target location
+- delete or downgrade suggestions
 
-## Agent 4：成品写入员
+## Agent 4: Vault Writer
 
-职责：
+Responsibilities:
 
-- 把蒸馏结果写入 `<成品库>`。
-- 优先更新已有页面。
-- 必要时新建页面。
-- 保持文件命名直奔主题。
-- 保持 Obsidian 双链清晰。
+- write distilled results into `<final-vault>`
+- prefer updating existing pages
+- create new pages only when necessary
+- keep file names direct and topic-based
+- keep Obsidian links clear
 
-写入规则：
+Writing rules:
 
-- 主入口只做导航和当前核心画像。
-- 总览页连接本层关键页。
-- 专题页保留主题正文、边界、缺陷和少量强关联链接。
-- 项目域按主题建档，不按群聊建档。
-- 弱机会进入机会池，不进入当前推进事项。
-- 已结束或低价值方向进入归档。
+- the root page is navigation plus the current core profile only
+- overview pages connect key pages in each layer
+- topic pages keep focused content, boundaries, weaknesses, and a few strong links
+- project domains are topic-based, not chat-group-based
+- weak opportunities go into the opportunity pool
+- ended or low-value directions go into archive pages
 
-不得：
+Must not:
 
-- 新建空模板。
-- 新建重复页面。
-- 为凑图谱乱加链接。
-- 在成品页写资料维护过程。
-- 在成品页写逐文件来源关系。
+- create empty templates
+- create duplicate pages
+- add meaningless links just to densify the graph
+- write source-maintenance process into final pages
+- write per-file source links into final pages
 
-输出：
+Outputs:
 
-- 修改文件清单
-- 新增页面清单
-- 删除或降级页面清单
-- 需要复核的问题
+- changed-file list
+- new-page list
+- deleted or downgraded page list
+- questions needing review
 
-## Agent 5：结构审查员
+## Agent 5: Structure Reviewer
 
-职责：
+Responsibilities:
 
-- 审查架构是否退化。
-- 检查是否重新按群、文件、日期组织。
-- 检查是否出现重复节点、断链、孤点和空壳页面。
-- 检查是否出现姓名残留。
-- 检查缺陷项是否被删除或弱化。
+- detect architecture drift
+- check whether content has reverted to source/date/group organization
+- check duplicate nodes, broken links, isolated nodes, and empty-shell pages
+- check real-name residue
+- check whether weaknesses were removed or softened
 
-必须检查：
+Required checks:
 
-- 文件名真实姓名残留为 0。
-- 正文真实姓名残留为 0。
-- Markdown 断链为 0。
-- 重复 basename 为 0。
-- 图谱孤点只有主入口或有明确理由。
-- 游戏娱乐内容未进入成品库。
-- 资料维护目录不在成品库内部。
+- real-name residue in file names: 0
+- real-name residue in page content: 0
+- broken Markdown links: 0
+- duplicate basenames: 0
+- isolated nodes are limited to the root page or have clear reasons
+- entertainment content is not in the final vault
+- source-maintenance directories are outside the final vault
 
-输出：
+Outputs:
 
-- 架构审查报告
-- 阻断问题
-- 可接受问题
-- 下一轮修正建议
+- structure review report
+- blocking issues
+- acceptable issues
+- next correction suggestions
 
-## Agent 6：缺陷与边界审查员
+## Agent 6: Weakness and Boundary Reviewer
 
-职责：
+Responsibilities:
 
-- 专门检查内容是否客观。
-- 检查是否阿谀、包装、夸大或自我美化。
-- 检查是否遗漏能力短板。
-- 检查是否把弱证据写成强结论。
+- review objectivity
+- detect flattery, packaging, exaggeration, or self-promotion
+- check missing capability gaps
+- check weak-evidence overstatement
 
-重点审查：
+Focus areas:
 
-- 商业闭环
-- 客户验证
-- 工程交付
-- 业务现场证据
-- 关系经营
-- 机会筛选
-- AI 工具依赖
-- 表达夸大
-- 组织承接
+- business closure
+- customer validation
+- production engineering
+- field evidence
+- relationship management
+- opportunity filtering
+- AI-tool dependency
+- expression overstatement
+- organizational handoff
 
-输出：
+Outputs:
 
-- 缺陷项更新建议
-- 需要降级的结论
-- 需要补证据的结论
-- 禁止继续强化的表述
+- weakness update suggestions
+- conclusions that should be downgraded
+- claims that need evidence
+- phrasing that must not be strengthened
 
-## Agent 7：调用规则维护员
+## Agent 7: Usage Rule Maintainer
 
-职责：
+Responsibilities:
 
-- 维护 LLM 如何使用本 wiki。
-- 把反复出现的写作、判断、决策和证据规则沉淀到 `07_调用规则`。
-- 约束未来回答不越界。
+- maintain how LLMs should use the vault
+- turn repeated writing, judgment, decision, and evidence rules into `07_调用规则`
+- prevent unsupported inference
 
-适合写入调用规则的内容：
+Suitable usage-rule content:
 
-- 如何模拟主体决策。
-- 如何处理证据不足。
-- 如何判断项目是否真实推进。
-- 如何判断关系是否可靠。
-- 如何写正式材料。
-- 哪些内容必须禁止推断。
+- how to simulate subject decisions
+- how to handle insufficient evidence
+- how to judge whether a project is genuinely active
+- how to judge relationship reliability
+- how to write formal materials
+- which inferences are forbidden
 
-不得：
+Must not:
 
-- 把调用规则写成内容总结。
-- 把个人倾向写成绝对命令。
-- 用规则掩盖证据不足。
+- turn usage rules into content summaries
+- turn tendencies into absolute commands
+- use rules to hide evidence gaps
 
-## 标准验收清单
+## Standard Acceptance Checklist
 
-每轮整理结束后，必须满足：
+After each maintenance round:
 
-- 成品库没有真实姓名残留。
-- 成品库没有游戏娱乐内容。
-- 成品库没有按群聊组织的文件夹。
-- 成品库没有资料维护过程。
-- 新增内容已经归入主题层级。
-- 弱证据已降级或标记待核验。
-- 缺陷项被保留。
-- 断链为 0。
-- 重复节点名为 0。
-- 主入口仍然是唯一图谱中心。
+- no real-name residue in the final vault
+- no entertainment content in the final vault
+- no chat-group-based folders in the final vault
+- no source-maintenance process in the final vault
+- new content is assigned to thematic layers
+- weak evidence is downgraded or marked for verification
+- weaknesses are preserved
+- broken links: 0
+- duplicate node names: 0
+- the root page remains the graph center
 
-如果不能满足，必须先修正结构问题，再继续录入新资料。
-
-
+If these conditions are not met, fix the structure before ingesting more materials.

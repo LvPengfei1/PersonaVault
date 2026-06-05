@@ -1,58 +1,59 @@
 # PersonaVault
 
-PersonaVault 是一个用于构建个人虚拟人格数据库的知识库框架。
+PersonaVault is a framework for building a personal virtual persona knowledge base.
 
-它的目标不是保存聊天记录，也不是做文件索引，而是把分散资料经过 LLM / agent 蒸馏后，整理成可长期维护、可追溯边界、可被再次调用的主题化人格知识库。
+It is not a chat archive, a file index, or an automated self-description generator. Its purpose is to turn scattered personal materials into a structured, evidence-aware, reusable knowledge base that can be read by humans and used by LLM agents.
 
-Obsidian 是本项目推荐的前端管理和查看工具。LLM / agent 负责读取、蒸馏、归类、更新和审查；Obsidian 负责知识库的浏览、编辑、双链关系和图谱查看。
+Obsidian is the recommended frontend for browsing, editing, and managing the vault. LLM agents handle reading, distillation, classification, writing, and review; Obsidian handles Markdown editing, backlinks, graph view, and day-to-day knowledge navigation.
 
-## 项目定位
+## What This Project Is For
 
-PersonaVault 适合用于整理以下类型的个人资料：
+PersonaVault is designed for materials such as:
 
-- 聊天记录
-- 工作资料
-- 项目材料
-- 会议纪要
-- 职业材料
-- 个人笔记
-- 公开资料
-- 与 LLM 的长期对话记录
+- chat exports
+- work notes
+- project materials
+- meeting notes
+- career documents
+- personal notes
+- public references
+- long-term conversations with LLMs
 
-整理后的结果不是“资料合集”，而是一个面向 LLM 调用的虚拟人格数据库，用来回答：
+The output is not a collection of source files. It is a virtual persona database that helps answer:
 
-- 这个主体是谁。
-- 他在不同场景中承担什么身份。
-- 他如何判断项目、机会、风险和关系。
-- 他具备哪些能力，哪些能力仍需补强。
-- 他正在推进什么，哪些事项已经归档。
-- 哪些关系会影响资源、项目和现实事务。
-- 哪些事件改变了当前状态。
-- LLM 在模拟、写作和决策辅助时必须遵守哪些边界。
+- Who is the subject?
+- What roles does the subject hold in different contexts?
+- How does the subject judge projects, opportunities, risks, and relationships?
+- What capabilities are proven, and what still needs improvement?
+- What is currently active, and what has been archived?
+- Which relationships affect resources, projects, and real-world decisions?
+- Which events changed the subject's current state?
+- What boundaries should an LLM follow when simulating decisions or writing in context?
 
-## 为什么使用 Obsidian
+## Why Obsidian
 
-本项目把 Obsidian 作为前端管理和查看工具，原因是：
+PersonaVault uses Obsidian as the frontend because:
 
-- Markdown 文件天然适合长期保存和迁移。
-- 双链适合表达人格、认知、能力、项目、关系和事件之间的关联。
-- 图谱视图可以快速发现孤立节点、重复主题和结构污染。
-- 本地优先，不依赖特定云服务。
-- 可以直接人工编辑，也可以由 agent 批量维护。
+- Markdown is durable, portable, and easy to version.
+- Backlinks are useful for connecting identity, cognition, capabilities, projects, relationships, and events.
+- Graph view helps identify isolated nodes, duplicate topics, and structural drift.
+- Local-first storage avoids dependence on a specific cloud service.
+- The vault can be edited manually or maintained by agents.
 
-推荐在 Obsidian 中打开：
+Recommended Obsidian vault:
 
 ```text
 成品库
 ```
 
-不要直接把整个项目目录作为 Obsidian vault 打开。`来源资料` 和 `架构标准` 属于维护层，不应混入成品知识图谱。
+Do not open the whole repository as an Obsidian vault. `来源资料` and `架构标准` are maintenance layers and should not be mixed into the final knowledge graph.
 
-## 推荐目录结构
+## Repository Structure
 
 ```text
 PersonaVault
   README.md
+  GIT_UPLOAD_CHECKLIST.md
   成品库
   来源资料
   架构标准
@@ -61,136 +62,11 @@ PersonaVault
 
 ### 成品库
 
-Obsidian vault。
+The Obsidian vault skeleton.
 
-只保存蒸馏后的主题知识，包括：
+For the public repository, this directory contains only empty architecture folders. Real distilled pages must not be committed.
 
-- 人格核心
-- 身份系统
-- 认知系统
-- 能力系统
-- 行动与领域
-- 关系网络
-- 事件与演化
-- 调用规则
-
-成品库不保存原始聊天记录，不按来源文件、聊天群、日期或单次事件组织内容。
-
-### 来源资料
-
-保存原始资料维护信息，例如：
-
-- 来源台账
-- 来源卡
-- 读取进度
-- 质量报告
-- 待核验记录
-- 临时归档
-
-来源资料不直接进入 Obsidian 图谱。它只为后续蒸馏和复核提供依据。
-
-### 架构标准
-
-保存通用维护规则，例如：
-
-- 架构骨架
-- 信息录入与归类规则
-- agent 分工
-- 录入任务模板
-- 架构审查标准
-
-这些文件不绑定任何本机路径，适合迁移到其他项目中复用。
-
-### tools
-
-可选工具目录。
-
-脚本只能用于文件读取、批量检查、断链检查、重复节点检查、关键词残留检查等机械工作。语义判断应由 LLM / agent 完成，而不是由脚本硬筛选。
-
-## 核心原则
-
-### 1. 不按来源整理
-
-聊天群、文件名、日期和来源路径只是原料信息，不应成为成品库结构。
-
-正确做法是把资料打散后，重新归入身份、认知、能力、行动、关系、事件和调用规则。
-
-### 2. 不保存原始流水
-
-成品库不是聊天记录归档。大段原文、流水摘要、文件清单和过程记录应留在来源资料层。
-
-### 3. 证据分级
-
-所有结论都应区分证据强度：
-
-- 强证据：多次出现、有正式材料、有行动结果或状态变化。
-- 中证据：有明确讨论、试用、方案或初步行动，但尚未闭环。
-- 弱证据：单次聊天、单个想法、转发资料、模糊计划或情绪表达。
-
-弱证据不能写成稳定结论。
-
-### 4. 缺陷项必须保留
-
-人格数据库不是正面包装材料。能力短板、证据不足、项目风险、关系限制和表达夸大风险都应被保留。
-
-### 5. 成品库保持可调用
-
-每个页面都应服务于未来调用：
-
-- 帮助 LLM 判断主体状态。
-- 帮助 LLM 模拟决策偏好。
-- 帮助 LLM 避免越界推断。
-- 帮助 LLM 生成更贴近主体的表达。
-
-如果一个页面不能服务于这些目标，应考虑删除、合并或降级。
-
-## Agent 工作流
-
-推荐的 agent 流水线：
-
-```text
-资料登记 -> 粗读分流 -> 主题蒸馏 -> 证据分级 -> 成品写入 -> 图谱校验 -> 缺陷复核
-```
-
-推荐 agent 分工：
-
-- 资料登记员：登记新增资料、标记范围和风险。
-- 粗读分流员：判断资料是否值得进入蒸馏。
-- 主题蒸馏员：打散来源结构，提炼主题知识。
-- 成品写入员：更新 Obsidian vault 中的主题页面。
-- 结构审查员：检查断链、重复节点、孤点和结构退化。
-- 缺陷与边界审查员：检查夸大、包装和弱证据强写。
-- 调用规则维护员：维护 LLM 使用本库时的规则和边界。
-
-详细规则见：
-
-```text
-架构标准/AGENTS.md
-```
-
-## 使用方式
-
-1. 准备资料
-
-   将原始资料放入来源资料层，并建立来源台账。
-
-2. 读取和蒸馏
-
-   使用 LLM / agent 阅读资料内容，按主题提炼身份、认知、能力、行动、关系、事件和调用规则。
-
-3. 写入成品库
-
-   将蒸馏后的内容写入 `成品库`，优先更新已有页面，谨慎新建页面。
-
-4. 用 Obsidian 查看
-
-   在 Obsidian 中打开 `成品库`，查看双链、图谱和主题结构。
-
-5. 审查结构
-
-   检查是否存在断链、重复节点、孤立节点、来源结构污染、弱证据强写和缺陷项缺失。
-
-## 建议的成品库结构
+Recommended internal structure:
 
 ```text
 成品库
@@ -206,38 +82,130 @@ Obsidian vault。
   07_调用规则
 ```
 
-`主体.md` 是唯一主入口。
+### 来源资料
 
-`资料目录.md` 只指向来源资料层，不在每个主题页维护逐文件来源关系。
+Placeholder for local source-material maintenance.
 
-## 隐私与开源建议
+In real use, this layer may contain source manifests, source cards, reading progress, quality reports, and temporary evidence maps. None of those files should be published.
 
-开源前应检查：
+### 架构标准
 
-- 是否包含真实姓名。
-- 是否包含手机号、微信号、邮箱、地址等敏感信息。
-- 是否包含原始聊天记录。
-- 是否包含未授权的第三方资料。
-- 是否包含公司内部资料、客户资料或合同内容。
-- 是否包含可识别个人关系的信息。
+Reusable standards for maintaining a PersonaVault instance:
 
-建议开源的是框架、规则、agent 定义和空白模板，而不是未经脱敏的个人资料。
+- architecture skeleton
+- intake and classification rules
+- agent roles
+- task template
+- review and optimization guidelines
 
-开源上传范围以 `GIT_UPLOAD_CHECKLIST.md` 为准。默认不上传任何实际资料内容，包括原始聊天记录、来源卡、证据地图、质量报告、Obsidian 成品页面和本地工具仓库。
+These files are intentionally generic and should not contain local paths or private facts.
 
-## 不适合做什么
+### tools
 
-PersonaVault 不适合：
+Optional tools and tool notes.
 
-- 直接公开个人聊天记录。
-- 把资料简单转成 Markdown。
-- 自动生成未经人工审查的人格判断。
-- 把弱证据包装成个人能力。
-- 用作未经授权的人物画像工具。
+Tools may help with extraction, format conversion, batch reading, backlink checks, duplicate-node checks, and sensitive-term checks. Tools must not replace LLM-based semantic judgment.
+
+## Core Principles
+
+### 1. Do not organize by source
+
+Chat groups, file names, dates, and source paths are raw-material metadata. They should not become the final vault structure.
+
+Distilled information should be reorganized into identity, cognition, capability, action, relationship, event, and usage-rule layers.
+
+### 2. Do not publish raw streams
+
+The final vault is not a transcript archive. Long quotes, chat summaries, raw file lists, and processing logs belong in the source-material layer, not in the final vault.
+
+### 3. Grade evidence strength
+
+Every conclusion should respect evidence strength:
+
+- Strong evidence: repeated across materials, supported by formal documents, linked to action results, or tied to state changes.
+- Medium evidence: supported by clear discussion, trial usage, draft plans, or early action, but not yet closed-loop.
+- Weak evidence: a single chat, idea, forwarded link, vague plan, or emotional expression.
+
+Weak evidence must not be written as a stable conclusion.
+
+### 4. Keep weaknesses visible
+
+A persona database is not a self-promotion package. Capability gaps, evidence limits, project risks, relationship constraints, and overstatement risks should remain visible.
+
+### 5. Keep the vault usable by LLMs
+
+Each page should help future LLM use:
+
+- understand the subject's state
+- simulate decision preferences
+- avoid unsupported inference
+- write in a context-aware way
+- identify what still needs verification
+
+If a page does not serve these goals, merge it, downgrade it, or remove it.
+
+## Agent Workflow
+
+Recommended workflow:
+
+```text
+source registration -> rough triage -> thematic distillation -> evidence grading -> vault writing -> graph validation -> weakness review
+```
+
+Recommended agent roles:
+
+- Source Registrar
+- Rough Triage Agent
+- Theme Distillation Agent
+- Vault Writer
+- Structure Reviewer
+- Weakness and Boundary Reviewer
+- Usage Rule Maintainer
+
+Detailed rules:
+
+```text
+架构标准/AGENTS.md
+```
+
+## Usage
+
+1. Prepare source materials locally.
+2. Register sources in the source-material layer.
+3. Use LLM agents to read and distill the material.
+4. Write distilled content into the Obsidian vault.
+5. Open `成品库` in Obsidian.
+6. Review backlinks, graph structure, duplicate nodes, isolated nodes, and unsupported claims.
+
+## Privacy and Publishing
+
+Before publishing, check that the repository does not include:
+
+- real names or identifiers
+- phone numbers, WeChat IDs, email addresses, or addresses
+- raw chat logs
+- unauthorized third-party materials
+- company-internal documents
+- customer, contract, or project-sensitive content
+- identifiable relationship details
+- actual distilled persona pages
+
+The public repository should contain the framework, standards, agent definitions, placeholders, and optional generic tools only.
+
+The upload scope is defined in `GIT_UPLOAD_CHECKLIST.md`. By default, do not upload any actual personal data, raw source records, evidence maps, quality reports, Obsidian pages, or local tool checkouts.
+
+## What PersonaVault Is Not
+
+PersonaVault is not for:
+
+- publishing private chat logs
+- converting files to Markdown without distillation
+- generating unreviewed persona judgments
+- turning weak evidence into capability claims
+- profiling other people without authorization
 
 ## License
 
-建议使用 MIT License 或 Apache-2.0 License。
+MIT License is recommended for a lightweight documentation-and-template framework.
 
-如果项目会包含较多 agent 规则、模板和文档，MIT License 更简单；如果后续会引入工具代码、服务端组件或团队协作，Apache-2.0 License 的专利条款更完整。
-
+Apache-2.0 may be preferable if the project later adds substantial tooling or service components.

@@ -1,20 +1,20 @@
-# 来源资料
+# Source Materials
 
-本目录用于放置待处理资料的本地占位说明。
+This directory is a placeholder for local source-material maintenance.
 
-开源仓库中不要提交任何真实来源资料。实际使用时，可以在本地把聊天记录、项目材料、来源卡、质量报告和读取进度放在本目录下，但这些内容必须保持在本地，不进入公开 Git 仓库。
+Do not commit real source materials to the public repository. In real use, you may keep chat exports, project materials, source cards, quality reports, and reading progress here locally, but those files must remain private.
 
-允许公开提交：
+Allowed in the public repository:
 
-- 本说明文件
+- this README
 - `.gitkeep`
 
-禁止公开提交：
+Forbidden in the public repository:
 
-- 原始聊天记录
-- 微信导出文件
-- 来源卡
-- 证据地图
-- 质量报告
-- 读取进度
-- 任何真实人物、组织、项目、联系方式或聊天内容
+- raw chat records
+- WeChat export files
+- source cards
+- evidence maps
+- quality reports
+- reading progress
+- any real person, organization, project, contact, or chat content

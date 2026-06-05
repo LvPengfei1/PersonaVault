@@ -1,24 +1,22 @@
-# 虚拟人格数据库架构标准
+# Architecture Standards
 
-本目录用于规定后续资料整理、信息录入、归类、更新和 agent 协作方式。
+This directory defines the reusable standards for maintaining a PersonaVault instance.
 
-这里不是成品 wiki，也不是资料维护区。
+It is not the final Obsidian vault and not the source-material layer.
 
-- 成品库位置：`<成品库>`
-- 资料维护区位置：`<来源资料>`
-- 架构标准位置：`<架构标准>`
+- final vault: `<final-vault>`
+- source-material layer: `<source-materials>`
+- architecture standards: `<architecture-standards>`
 
-## 使用顺序
+## Reading Order
 
-1. 先读 `架构骨架.md`，确认成品库应该长成什么样。
-2. 再读 `信息录入与归类规则.md`，判断新资料应该进入哪里。
-3. 再读 `AGENTS.md`，按 agent 分工执行读取、蒸馏、合并、审查和写入。
-4. 大批量资料整理前，使用 `录入任务模板.md` 明确范围和验收标准。
+1. Read `架构骨架.md` to understand the target vault architecture.
+2. Read `信息录入与归类规则.md` to decide how new materials should be classified.
+3. Read `AGENTS.md` to follow the agent responsibilities and boundaries.
+4. Use `录入任务模板.md` before large intake tasks.
 
-## 总原则
+## Principle
 
-成品库只保存被打散、去重、合并后的主题知识。不要按聊天群、文件名、日期、来源或单次事件直接建成品页。
+The final vault stores distilled thematic knowledge, not source structure. Do not create final pages by chat group, file name, date, source path, or single event.
 
-所有内容都应服务于一个目标：让后续 LLM 能更准确地理解、模拟、更新和调用“主体”的身份、认知、能力、行动、关系、事件和边界。
-
-
+Every page should help future LLM agents understand, simulate, update, and safely use the subject's identity, cognition, capabilities, actions, relationships, events, and boundaries.

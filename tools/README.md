@@ -1,44 +1,44 @@
 # Tools
 
-本目录用于记录和放置 PersonaVault 维护过程中可选使用的工具。
+This directory documents optional tools used around PersonaVault.
 
-工具层只负责资料提取、格式转换、批量读取和机械检查，不负责语义分析、人格判断、主题归类或证据强度判断。语义判断应由 LLM / agent 根据资料内容完成。
+The tools layer is only for extraction, format conversion, batch reading, and mechanical checks. It must not perform semantic analysis, persona judgment, theme classification, or evidence-strength grading. Those decisions should be made by LLM agents based on the material.
 
-## 当前使用过的工具
+## Tool Referenced by This Project
 
 ### CipherTalk
 
-用途：
+Purpose:
 
-- 提取微信聊天记录。
-- 将微信记录导出为后续可读取、可整理的资料文件。
-- 为 `来源资料` 层提供原始输入。
+- extract WeChat chat records
+- export chat records into files that can later be reviewed and distilled
+- provide raw input for the source-material layer
 
-GitHub：
+GitHub:
 
 https://github.com/ILoveBingLu/CipherTalk
 
-本项目不内置 CipherTalk，也不重新分发该工具。需要使用时，请到其原始仓库查看安装方式、使用说明和许可协议。
+PersonaVault does not include or redistribute CipherTalk. If you need it, use the original repository and follow its installation guide, usage notes, and license.
 
-## 适合放入本目录的工具
+## Suitable Tools for This Directory
 
-- 来源资料清单生成工具
-- Markdown 断链检查工具
-- 重复节点名检查工具
-- 敏感词或真实姓名残留检查工具
-- Obsidian 图谱孤点检查工具
-- 批量格式转换工具
+- source manifest generators
+- Markdown backlink checkers
+- duplicate node-name checkers
+- sensitive-term or real-name residue checkers
+- Obsidian isolated-node checkers
+- batch format conversion utilities
 
-## 不适合放入本目录的工具
+## Tools That Do Not Belong Here
 
-- 自动判断人格结论的脚本
-- 自动筛选高价值资料的脚本
-- 自动生成最终画像的脚本
-- 未脱敏的聊天记录
-- 第三方工具完整拷贝
+- scripts that automatically decide persona conclusions
+- scripts that automatically rank source value
+- scripts that generate final persona profiles without review
+- raw chat records
+- copied third-party tool repositories
 
-## 使用边界
+## Boundary
 
-工具输出只能作为整理辅助，不应直接进入 `成品库`。
+Tool output is only an aid. It should not be written directly into `成品库`.
 
-如果工具生成了中间文件，应先放入 `来源资料` 或临时维护区，再由 LLM / agent 读取、蒸馏、归类和审查。
+If a tool generates intermediate files, put them in the source-material layer or a local temporary workspace first, then let LLM agents read, distill, classify, and review them.
